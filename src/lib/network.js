@@ -1,32 +1,44 @@
-import { version } from '../../package.json'
-
-export const sourceUrl = 'https://github.com/popcateum/go-popcateum'
-export const explorer = 'https://explorer.popcateum.org'
+export const explorer = "https://popcatscan.popcateum.org";
+export const stakingUrl = "https://staking.popcateum.org";
+export const networkIconPath = "/android-chrome-192x192.png";
 export const chain = {
-  chainId: '0x4bd',
-  chainName: 'Popcateum',
-  nativeCurrency: { name: 'Popcat', symbol: 'POP', decimals: 18 },
-  rpcUrls: ['https://dataseed.popcateum.org'],
-  blockExplorerUrls: [explorer]
-}
+  chainId: "0x4bd",
+  chainName: "Popcateum",
+  nativeCurrency: { name: "Popcat", symbol: "POP", decimals: 18 },
+  rpcUrls: ["https://dataseed.popcateum.org"],
+  blockExplorerUrls: [explorer],
+  iconUrls: ["https://popcateum.org" + networkIconPath],
+};
 
-export const release = version
-export const downloads = [
-  ['Windows', 'windows', 'zip'],
-  ['macOS', 'darwin', 'tar.gz'],
-  ['Linux', 'linux', 'tar.gz']
-].map(([name, platform, extension]) => ({
-  name,
-  extension,
-  url: `${sourceUrl}/releases/download/v${version}/gpop-${platform}-amd64-${version}.${extension}`
-}))
+export const nodeClients = {
+  gpop: {
+    name: "Gpop",
+    binary: "gpop",
+    repository: "https://github.com/popcateum/go-popcateum",
+  },
+  poprysm: {
+    name: "Poprysm",
+    binary: "poprysm",
+    repository: "https://github.com/popcateum/poprysm",
+  },
+};
 
-export const community = [
-  ['Discord', 'https://discord.gg/SjWPG4FGta'],
-  ['Twitter', 'https://twitter.com/popcateum'],
-  ['Telegram', 'https://t.me/popcateumofficial'],
-  ['Facebook', 'https://www.facebook.com/Popcateum'],
-  ['Instagram', 'https://www.instagram.com/popcateum/'],
-  ['KakaoTalk', 'https://open.kakao.com/o/gfr57tgd'],
-  ['Notion', 'https://www.notion.so/Popcateum-f2a855933729447f99ff48912e0d9622']
-]
+export const platforms = [
+  { name: "Windows", arch: "x64", target: "windows-amd64", extension: "zip" },
+  { name: "Windows", arch: "ARM64", target: "windows-arm64", extension: "zip" },
+  {
+    name: "macOS",
+    arch: "Apple Silicon",
+    target: "darwin-arm64",
+    extension: "tar.gz",
+  },
+  { name: "macOS", arch: "Intel", target: "darwin-amd64", extension: "tar.gz" },
+  { name: "Linux", arch: "x64", target: "linux-amd64", extension: "tar.gz" },
+  { name: "Linux", arch: "ARM64", target: "linux-arm64", extension: "tar.gz" },
+];
+
+export const community = {
+  X: "https://x.com/popcateum",
+  Telegram: "https://t.me/popcateumofficial",
+  Discord: "https://discord.gg/SjWPG4FGta",
+};

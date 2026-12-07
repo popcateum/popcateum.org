@@ -1,6 +1,6 @@
 <script>
   import Icon from './Icon.svelte'
-  import { chain, explorer } from './network.js'
+  import { chain, explorer, networkIconPath } from './network.js'
 
   let pending = $state(false)
   let message = $state('')
@@ -41,7 +41,7 @@
       <dl class="settings">
         <div><dt>Network</dt><dd>{chain.chainName}</dd></div>
         <div><dt>Chain ID</dt><dd>{Number(chain.chainId)}</dd></div>
-        <div><dt>Currency</dt><dd>{chain.nativeCurrency.symbol}</dd></div>
+        <div><dt>Currency</dt><dd class="currency"><img src={networkIconPath} alt="" width="24" height="24"> {chain.nativeCurrency.symbol}</dd></div>
         <div><dt>RPC URL</dt><dd>{chain.rpcUrls[0]}</dd></div>
         <div><dt>Explorer</dt><dd><a href={explorer} target="_blank" rel="noreferrer">{explorer}</a></dd></div>
       </dl>
@@ -54,3 +54,7 @@
     </div>
   </div>
 </section>
+
+<style>
+  .currency { display: flex; align-items: center; gap: .45rem; }
+</style>

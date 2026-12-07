@@ -1,6 +1,7 @@
 <script>
   import Icon from './Icon.svelte'
   import { deriveEgg } from './egg.js'
+  import { explorer } from './network.js'
 
   let result = $state({ key: '', address: '' })
 </script>
@@ -22,11 +23,15 @@
       <textarea id="phrase" aria-describedby="egg-warning-text" rows="2" placeholder="Type a guess…" spellcheck="false" oninput={(event) => result = deriveEgg(event.currentTarget.value)}></textarea>
       <label for="private-key">Private key</label><input id="private-key" aria-describedby="egg-warning-text" value={result.key} readonly>
       <label for="address">Address</label><input id="address" aria-describedby="egg-warning-text" value={result.address} readonly>
+      {#if result.address}
+        <a class="explorer-link" href={`${explorer}/address/${result.address}`} target="_blank" rel="noreferrer">View address on PopcatScan <Icon name="external" /></a>
+      {/if}
     </div>
   </div>
 </section>
 
 <style>
+  .explorer-link { display: inline-flex; align-items: center; gap: .4em; justify-self: start; margin-top: .25rem; color: #241d80; }
   .key-warning {
     margin-bottom: .55rem;
     padding: .85rem 1rem;

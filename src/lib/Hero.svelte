@@ -11,11 +11,11 @@
       <h1 id="hero-title">Popcateum<br><span>Everywhere!</span></h1>
       <p>The community-run blockchain powering popcat (POP) and decentralized applications.</p>
       <div class="actions">
-        <a class="button bevel primary" href="#gpop"><Icon name="download" /> Download Gpop</a>
+        <a class="button bevel primary" href="#nodes"><Icon name="radio" /> Run Popcateum</a>
         <a class="button bevel" href="#wallet"><Icon name="wallet" /> Set up a wallet</a>
       </div>
       <div class="social">
-        {#each community.slice(0, 3) as [name, url], i}
+        {#each Object.entries(community) as [name, url], i}
           {#if i > 0}<span class="social-separator" aria-hidden="true">/</span>{/if}
           <a href={url} target="_blank" rel="noreferrer">{name}</a>
         {/each}

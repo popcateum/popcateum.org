@@ -2,7 +2,7 @@
   import Icon from './Icon.svelte'
   import { explorer } from './network.js'
 
-  const sections = [['Gpop', 'gpop'], ['Mining', 'mining'], ['Wallet', 'wallet'], ['Developers', 'developers']]
+  const sections = [['Run Popcateum', 'nodes'], ['Wallet', 'wallet'], ['Tools', 'tools']]
   let menuOpen = $state(false)
   let toggle
   function onKey(event) {

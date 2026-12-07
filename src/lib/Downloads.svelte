@@ -1,29 +1,49 @@
 <script>
   import Icon from './Icon.svelte'
-  import { downloads, release, sourceUrl } from './network.js'
+  let { name, title = name + ' downloads', tag, rows, releaseUrl, status, settings } = $props()
 </script>
 
-<section id="gpop" class="shell section split" aria-labelledby="gpop-title">
-  <div class="section-copy">
-    <h2 id="gpop-title">Go Popcateum</h2>
-    <p>Run your own node with Gpop, the official Go implementation of the Popcateum protocol.</p>
-    <p class="small-copy">Written in Go and released under the GNU LGPL v3.</p>
-    <a class="text-link" href={sourceUrl} target="_blank" rel="noreferrer"><Icon name="github" /> View source on GitHub</a>
-  </div>
-  <div class="window">
-    <div class="titlebar"><Icon name="folder" /> Gpop downloads <span class="ridges"></span></div>
-    <div class="window-body">
-      <div class="download-intro">
-        <img src="/images/gpop.png" width="50" height="50" alt="">
-        <div><strong>Gpop v{release}</strong><small>64-bit desktop client</small></div>
-      </div>
-      <div class="download-list">
-        {#each downloads as item}
-          <a href={item.url} aria-label={'Download Gpop for ' + item.name}>
-            <Icon name="archive" /><strong>{item.name}</strong><small>.{item.extension}</small><Icon name="download" />
-          </a>
-        {/each}
-      </div>
-    </div>
-  </div>
-</section>
+<div class="window">
+  <div class="titlebar"><Icon name="folder" /><h4 id="downloads-title">{title}</h4><span class="ridges"></span></div>
+  <table aria-labelledby="downloads-title">
+    <thead><tr>
+      <th scope="col">Platform</th>
+      <th scope="col">{tag || 'Version'}</th>
+    </tr></thead>
+    <tbody>
+      {#each rows as builds}
+        <tr>
+          <th scope="row">{builds[0].name}{#if builds.length === 1}<small>{builds[0].arch}</small>{/if}</th>
+          <td>
+            <div class="files">
+              {#each builds as build}
+                <a href={build.url} aria-label={`Download ${name} for ${build.name} ${build.arch}`}>
+                  {#if builds.length === 1}<Icon name="download" />.{build.extension}{:else}{build.arch}{/if}
+                </a>
+              {/each}
+            </div>
+          </td>
+        </tr>
+      {/each}
+      {#if status}<tr><td colspan="2"><span role="status">{status}</span></td></tr>{/if}
+    </tbody>
+  </table>
+  {@render settings?.()}
+  <p class="release-links"><a href={releaseUrl} target="_blank" rel="noreferrer">{tag ? 'Release notes & checksums' : 'Latest release on GitHub'}</a></p>
+</div>
+
+<style>
+  h4 { margin: 0; font: inherit; }
+  table { width: 100%; border-collapse: collapse; text-align: left; background: #e9e8ea; }
+  th, td { padding: .4rem clamp(.35rem, 1.2vw, 1rem); }
+  thead { background: #dbd9e1; }
+  tbody tr { border-top: 1px dashed #aba6b4; }
+  .files { display: flex; gap: .65rem; white-space: nowrap; }
+  small { display: block; color: #595568; font-size: .8rem; font-weight: 400; }
+  td a { display: inline-flex; align-items: center; gap: .35em; min-height: 2.2rem; color: #241d80; }
+  td a:hover { color: var(--blue); }
+  .release-links { display: flex; flex-wrap: wrap; gap: .3rem .8rem; padding: .6rem .8rem; font-size: .82rem; }
+  @media (max-width: 26rem) {
+    th, td { font-size: .85rem; }
+  }
+</style>

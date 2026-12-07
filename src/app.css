@@ -132,23 +132,8 @@ h2 { font: clamp(1.9rem, 3.2vw, 3rem)/1.23 var(--arcade); color: var(--mint); le
 .titlebar .icon { color: var(--butter); }
 .ridges { margin-left: auto; width: 2.5rem; height: .7rem; background: repeating-linear-gradient(to bottom, #b2aadb 0 1px, transparent 1px 3px); }
 .window-body { padding: 1rem; }
-.download-intro { display: flex; gap: .85rem; align-items: center; margin: 0 0 .9rem; }
-.download-intro img { width: 3rem; height: 3rem; object-fit: contain; }
-.download-intro strong { font: 1rem/1.6 var(--pixel); }
-.download-intro small, .download-list small { font-size: .875rem; }
-.download-intro small { display: block; color: #504c61; }
-.download-list { border: 2px solid; border-color: #888391 white white #888391; background: #e9e8ea; }
-.download-list a { display: flex; align-items: center; gap: .75rem; padding: .6rem .8rem; color: var(--ink); text-decoration: none; }
-.download-list a + a { border-top: 1px dashed #a29dab; }
-.download-list a:hover, .docs a:hover { color: var(--blue); background: #f6eff9; }
-.download-list small { color: #595568; }
-.download-list a > :last-child { margin-left: auto; }
-.commands { padding: 1.2rem 1.4rem 1.2rem 2.8rem; background: #1b1930; color: #fff; }
-.commands li { padding-left: .2rem; }
-.commands li + li { margin-top: .95rem; }
-.commands li::marker { color: var(--pink); }
-.commands code { display: block; color: var(--mint); font: inherit; overflow-wrap: anywhere; }
-.commands small { display: block; font-size: .875rem; color: #c7c4db; margin-top: .4rem; }
+.console-body { padding: 1rem 1.1rem; background: #1b1930; color: #eeecf7; }
+.console-body code { font-family: var(--mono); }
 .install-links { display: flex; flex-wrap: wrap; gap: .5rem .85rem; }
 .install-links span { width: 100%; }
 .settings > div { display: grid; grid-template-columns: 6.25rem 1fr; gap: .5rem; padding: .5rem .15rem; border-bottom: 1px dashed #a6a1af; }
@@ -157,10 +142,6 @@ h2 { font: clamp(1.9rem, 3.2vw, 3rem)/1.23 var(--arcade); color: var(--mint); le
 details { margin-top: 1rem; }
 summary { font-weight: bold; }
 details p { margin-top: .65rem; }
-.docs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: .7rem; }
-.docs a { display: flex; align-items: center; gap: .65rem; background: #e6e4e7; padding: .75rem; color: var(--ink); text-decoration: none; font-weight: bold; }
-.docs img { width: 1.9rem; height: 2rem; object-fit: contain; }
-.docs .icon { margin-left: auto; width: 1rem; height: 1rem; }
 .egg-form { display: grid; gap: .35rem; }
 .egg-form label:not(:first-child) { margin-top: .35rem; }
 .egg-form input, .egg-form textarea { width: 100%; min-width: 0; background: #f8f7f5; color: var(--ink); padding: .45rem .65rem; border: 2px solid; border-color: #807b8a #fff #fff #807b8a; }
@@ -211,7 +192,6 @@ footer { background: var(--desktop); color: var(--ink); border-top: 3px solid #f
   .actions .button { font-size: .75rem; gap: .45rem; }
   .actions { gap: .55rem; }
   .button .icon { width: 1.05rem; height: 1.05rem; }
-  .docs { grid-template-columns: 1fr; }
   .settings > div { grid-template-columns: minmax(0,1fr); gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
