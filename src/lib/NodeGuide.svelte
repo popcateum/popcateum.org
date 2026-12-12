@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte'
   import CommandBlock from './CommandBlock.svelte'
-  import NodeDownloads from './NodeDownloads.svelte'
+  import ReleaseDownloads from './ReleaseDownloads.svelte'
   import Terminal from './Terminal.svelte'
   import ButlerSetup from './ButlerSetup.svelte'
   import ValidatorDownloads from './ValidatorDownloads.svelte'
@@ -149,7 +149,7 @@
             {#if guide.id === 'butler'}
               <ValidatorDownloads />
             {:else}
-              <NodeDownloads client={guide.client} />
+              <ReleaseDownloads client={guide.client} />
             {/if}
           </div>
         </div>

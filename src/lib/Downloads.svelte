@@ -1,11 +1,12 @@
 <script>
   import Icon from './Icon.svelte'
   let { name, title = name + ' downloads', tag, rows, releaseUrl, status, settings } = $props()
+  const titleId = $props.id()
 </script>
 
 <div class="window">
-  <div class="titlebar"><Icon name="folder" /><h4 id="downloads-title">{title}</h4><span class="ridges"></span></div>
-  <table aria-labelledby="downloads-title">
+  <div class="titlebar"><Icon name="folder" /><h3 id={titleId}>{title}</h3><span class="ridges"></span></div>
+  <table aria-labelledby={titleId}>
     <thead><tr>
       <th scope="col">Platform</th>
       <th scope="col">{tag || 'Version'}</th>
@@ -33,12 +34,12 @@
 </div>
 
 <style>
-  h4 { margin: 0; font: inherit; }
+  h3 { margin: 0; font: inherit; }
   table { width: 100%; border-collapse: collapse; text-align: left; background: #e9e8ea; }
   th, td { padding: .4rem clamp(.35rem, 1.2vw, 1rem); }
   thead { background: #dbd9e1; }
   tbody tr { border-top: 1px dashed #aba6b4; }
-  .files { display: flex; gap: .65rem; white-space: nowrap; }
+  .files { display: flex; flex-wrap: wrap; column-gap: .65rem; white-space: nowrap; }
   small { display: block; color: #595568; font-size: .8rem; font-weight: 400; }
   td a { display: inline-flex; align-items: center; gap: .35em; min-height: 2.2rem; color: #241d80; }
   td a:hover { color: var(--blue); }

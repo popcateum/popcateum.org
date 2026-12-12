@@ -2,6 +2,7 @@
   import Header from './lib/Header.svelte'
   import Hero from './lib/Hero.svelte'
   import NodeGuide from './lib/NodeGuide.svelte'
+  import Lollipop from './lib/Lollipop.svelte'
   import Wallet from './lib/Wallet.svelte'
   import Tools from './lib/Tools.svelte'
   import EasterEgg from './lib/EasterEgg.svelte'
@@ -14,6 +15,7 @@
 <main id="main">
   <Hero />
   <NodeGuide />
+  <Lollipop />
   <Wallet />
   <Tools />
   <EasterEgg />
