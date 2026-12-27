@@ -4,7 +4,7 @@
   import NodeGuide from './lib/NodeGuide.svelte'
   import Lollipop from './lib/Lollipop.svelte'
   import Wallet from './lib/Wallet.svelte'
-  import Tools from './lib/Tools.svelte'
+  import Ecosystem from './lib/Ecosystem.svelte'
   import EasterEgg from './lib/EasterEgg.svelte'
   import { community } from './lib/network.js'
 </script>
@@ -17,7 +17,7 @@
   <NodeGuide />
   <Lollipop />
   <Wallet />
-  <Tools />
+  <Ecosystem />
   <EasterEgg />
 </main>
 <footer id="community">
